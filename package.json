@@ -1,0 +1,22 @@
+{
+  "name": "pw_ts_framework",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rajavicky2016/PW_TS_Framework.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/rajavicky2016/PW_TS_Framework/issues"
+  },
+  "homepage": "https://github.com/rajavicky2016/PW_TS_Framework#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.1.0"
+  }
+}
