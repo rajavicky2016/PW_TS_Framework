@@ -1,0 +1,768 @@
+----------------OOP for Playwright Framework Engineers---------------
+🎓 Special Series
+OOP for Playwright Framework Engineers
+Session 1 - What is a Class?
+
+Forget everything you learned in college for the next hour.
+
+I'm not going to define a class as:
+
+"A class is a blueprint of an object."
+
+😴
+
+You'll probably remember that sentence for an interview, but you won't feel what it means.
+
+Let's build it from scratch.
+
+Imagine You Joined Amazon
+
+You're asked to automate the Login page.
+
+The developer asks you:
+
+"Can you automate the Login page?"
+
+Would you create a file called
+
+vivek.ts
+
+?
+
+No.
+
+Would you create
+
+automation.ts
+
+?
+
+No.
+
+You naturally create
+
+LoginPage.ts
+
+Why?
+
+Because this file represents the Login page.
+
+This is our first important observation:
+
+A class represents one concept or one responsibility.
+
+Real Life Example
+
+Imagine your city.
+
+There are many things:
+
+👨 People
+
+🚗 Cars
+
+🏠 Houses
+
+📱 Mobile Phones
+
+🏦 Banks
+
+Can we store all of them inside one class?
+
+class World {
+
+}
+
+Technically yes...
+
+But it would become enormous and impossible to maintain.
+
+Instead we divide them.
+
+class Person {
+
+}
+
+class Car {
+
+}
+
+class House {
+
+}
+
+class Mobile {
+
+}
+
+Each class has one responsibility.
+
+Apply This to Playwright
+
+Our application has
+
+Login Page
+
+Dashboard
+
+Orders
+
+Payment
+
+Products
+
+Should we create
+
+class Application {
+
+}
+
+No.
+
+Instead we create
+
+class LoginPage {
+
+}
+
+class DashboardPage {
+
+}
+
+class OrdersPage {
+
+}
+
+Exactly the same idea.
+
+🏆 First Definition
+
+Now you're ready for the real definition.
+
+A class is
+
+A logical representation of one responsibility that groups together related data (properties) and behavior (methods).
+
+Notice something?
+
+I never used the word
+
+Blueprint
+
+Because now you'll actually understand it.
+
+Let's Build Our Own Class
+
+Suppose we're building a Login Page.
+
+Question:
+
+What information belongs to Login Page?
+
+Maybe
+
+Username Textbox
+
+Password Textbox
+
+Login Button
+
+These are things the Login Page has.
+
+We call them
+
+Properties
+
+Question:
+
+What actions can the Login Page perform?
+
+Enter Username
+
+Enter Password
+
+Click Login
+
+Login
+
+These are things the Login Page does.
+
+We call them
+
+Methods
+
+So our class becomes
+
+class LoginPage{
+
+    // Properties
+
+    usernameTextbox
+
+    passwordTextbox
+
+    loginButton
+
+    // Methods
+
+    enterUsername()
+
+    enterPassword()
+
+    clickLogin()
+
+    login()
+
+}
+
+See how naturally this came?
+
+Real Life Example
+
+Let's create a Human.
+
+Question:
+
+What does a human have?
+
+Name
+
+Age
+
+Height
+
+Weight
+
+Properties.
+
+Question:
+
+What can a human do?
+
+Walk
+
+Eat
+
+Sleep
+
+Talk
+
+Methods.
+
+So
+
+class Human{
+
+    name
+
+    age
+
+    walk()
+
+    eat()
+
+    sleep()
+
+}
+
+Now OOP starts making sense.
+
+The Golden Question
+
+Buddy...
+
+Suppose I ask you
+
+Is Vivek a class?
+
+Think carefully.
+
+No.
+
+You are not a class.
+
+Why?
+
+Because you are one real person.
+
+Then what is the class?
+
+It is
+
+class Human{
+
+}
+
+Now we create
+
+const vivek = new Human();
+
+Now you have become an object.
+
+This is where most people get confused.
+
+Another Example
+
+Suppose Toyota manufactures a car model.
+
+Toyota Fortuner
+
+Is every Fortuner the same physical car?
+
+No.
+
+Thousands of Fortuners exist.
+
+The design is one.
+
+The cars are many.
+
+Similarly
+
+class LoginPage{
+
+}
+
+is the design.
+
+Later we'll create
+
+const loginPage = new LoginPage(page);
+
+That is one object.
+
+Why Not Write Everything in test.spec.ts?
+
+Because then your test would contain
+
+Properties
+
+Methods
+
+Business Logic
+
+Assertions
+
+Utilities
+
+Everything
+
+That becomes a mess.
+
+A class groups related things together.
+
+One More Beautiful Analogy
+
+Imagine a school.
+
+Should we keep
+
+Students
+
+Teachers
+
+Principal
+
+Accountants
+
+Drivers
+
+in one room?
+
+No.
+
+Every department has its own room.
+
+A class is exactly like a department.
+
+Everything related to Login stays in LoginPage.
+
+Everything related to Orders stays in OrdersPage.
+
+Everything related to Payment stays in PaymentPage.
+
+What We Have Learned Today
+
+A class...
+
+✅ Groups related information together.
+
+✅ Has one responsibility.
+
+✅ Contains properties.
+
+✅ Contains methods.
+
+✅ Improves maintainability.
+
+✅ Makes the framework scalable.
+
+🏆 Industry Thinking
+
+When an interviewer asks:
+
+"How do you decide whether to create a new class?"
+
+Don't think:
+
+"Because the tutorial created one."
+
+Think:
+
+"Does this represent a separate responsibility?"
+
+If yes...
+
+Create a new class.
+
+This is called Single Responsibility Principle (SRP).
+---------------------------------------------------------------------
+This is one of the best questions you've asked in our OOP sessions.
+
+When I wrote:
+
+"In OOP we usually model attributes (state) rather than listing every physical component."
+
+I knew this might sound confusing. Let's make it crystal clear.
+
+First, what is "State"?
+
+In OOP, every object has two things:
+
+1. State (What it currently HAS)
+2. Behavior (What it can DO)
+
+For example, imagine your car.
+
+Right now, your car has:
+
+Brand = Hyundai
+Color = White
+Fuel = 35%
+Speed = 60 km/h
+Gear = 3
+Engine = ON
+
+These values can change over time.
+
+This changing information is called the state of the object.
+
+Now let's compare two approaches.
+Approach 1 (Listing Physical Components)
+-----------------------------------------
+class Car {
+
+    steering
+    wheel
+    speaker
+    dashboard
+    frontLight
+    backLight
+
+}
+
+Question: Does every car have these?
+
+Answer: Yes.
+
+-----> Will these values usually change while the car is being used?
+
+No.
+
+Almost every car has a steering wheel.
+
+Almost every car has headlights.
+
+So these are simply parts of a car.
+
+Approach 2 (Modeling Attributes / State)
+-----------------------------------------
+class Car {
+
+    brand
+    model
+    color
+    fuelLevel
+    currentSpeed
+    engineStatus
+
+}
+
+Now ask yourself:
+
+Can these values change?
+
+YES!
+
+Example:
+
+Morning:
+
+Fuel Level = 90%
+Speed = 0
+Engine = OFF
+
+After driving:
+
+Fuel Level = 60%
+Speed = 80
+Engine = ON
+
+Now the object's state has changed.
+
+This is what OOP is interested in.
+
+🎯 Why?
+
+Imagine you're building software for a car showroom.
+
+Which is more useful?
+
+Option A
+----------
+Car has
+
+✓ Steering
+✓ Dashboard
+✓ Speakers
+
+or
+
+Option B
+---------
+Car
+
+Brand = Toyota
+
+Fuel = 40%
+
+Speed = 90
+
+Engine = ON
+
+Which one helps the software?
+
+Obviously Option B.
+
+Because software usually works with data that changes, not with a list of fixed physical parts.
+
+Let's Take a Bank Account
+
+Suppose we create
+
+class BankAccount {
+
+}
+
+Should we write
+
+ATM Card
+
+Passbook
+
+Cheque Book
+
+These are physical things.
+
+Or should we write
+
+Account Number
+
+Balance
+
+Account Type
+
+Customer Name
+
+The second option.
+
+Because the banking software cares about the account's current information (state).
+
+Let's Take Playwright
+
+Now let's relate this to our framework.
+
+Suppose we create
+
+class LoginPage {
+
+}
+
+Should we write
+
+Chrome Browser
+
+Mouse
+
+Keyboard
+
+Monitor
+
+No.
+
+Those are physical things.
+
+Instead we write
+
+private usernameTextbox
+
+private passwordTextbox
+
+private loginButton
+
+Why?
+
+Because these represent the important elements our software interacts with.
+
+Real-Life Analogy
+
+Imagine you're building a Hospital Management System.
+
+Would you store:
+
+Hospital Building
+
+Window
+
+Door
+
+Chair
+
+Fan
+
+No.
+
+Instead, you store:
+
+Patient Name
+
+Age
+
+Blood Group
+
+Patient ID
+
+Room Number
+
+Doctor Assigned
+
+Because these are the attributes that the software actually needs.
+
+Here's the Rule I Follow
+
+Whenever you design a class, ask:
+
+Does my software need to know this information?
+
+If YES → Make it a property.
+
+If NO, don't add it just because it exists physically.
+
+Back to Your Car Example
+
+You wrote:
+
+Wheels
+
+Steering
+
+Speaker
+
+Dashboard
+
+Front Light
+
+Back Light
+
+These aren't wrong.
+
+But if we were writing software for a car, a better model would be:
+
+class Car {
+
+    brand
+    model
+    color
+    fuelLevel
+    currentSpeed
+    gear
+    engineStatus
+
+}
+
+Why?
+
+Because our methods will work with these values:
+
+car.start();
+
+car.accelerate();
+
+car.brake();
+
+After calling these methods:
+
+Engine Status changes
+
+Speed changes
+
+Fuel Level changes
+
+Gear changes
+
+The object's state changes, and that's what OOP models so well.
+
+🎯 Easy Memory Trick
+
+Whenever you're deciding on properties, ask:
+
+Does the object HAVE this?
+
+Then ask a second question:
+
+Does this information describe the object's current condition?
+
+If yes, it's usually a great property.
+
+Example:
+
+Property	Can it Change?	Good OOP Property?
+Brand	No (usually fixed)	✅ Yes
+Color	Rarely	✅ Yes
+Fuel Level	Yes	✅ Excellent
+Speed	Yes	✅ Excellent
+Engine Status	Yes	✅ Excellent
+Steering Wheel	No	⚠️ Usually not modeled unless you're designing the car itself
+One Important Note
+
+I said "usually", not "always."
+
+Suppose you're actually building software for a car manufacturing company.
+
+Then you might have:
+
+class Car {
+
+    steeringWheel
+    engine
+    battery
+    frontLeftWheel
+    frontRightWheel
+
+}
+
+Why?
+
+Because now your software is modeling the construction of the car itself.
+
+So whether something is a good property depends on what your software is trying to represent.
+
+🌟 Buddy's Golden Rule
+
+This is the rule I personally use whenever I design classes:
+
+Don't ask, "What exists?"
+
+Ask, "What information does my software need to remember about this object?"
+
+That question will help you choose meaningful properties almost every time.
